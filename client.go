@@ -1,4 +1,4 @@
-// Package tokport is the Go client for the TokPort image & video generation API
+// Package tokport is the Go client for the Framemere image & video generation API
 // (https://tokport.io): GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image and more
 // behind one OpenAI-compatible API key.
 //
@@ -35,7 +35,7 @@ const (
 
 var videoHint = regexp.MustCompile(`(?i)video|seedance|kling|hailuo|wan|sora|veo|vidu|jimeng|minimax`)
 
-// Client talks to the TokPort API. It is safe for concurrent use.
+// Client talks to the Framemere API. It is safe for concurrent use.
 type Client struct {
 	apiKey   string
 	baseURL  string

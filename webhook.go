@@ -18,7 +18,7 @@ var ErrInvalidWebhook = errors.New("tokport: invalid webhook signature")
 
 var hex64 = regexp.MustCompile(`^[0-9a-fA-F]{64}$`)
 
-// WebhookPayload is the body TokPort POSTs to a request's webhook URL.
+// WebhookPayload is the body Framemere POSTs to a request's webhook URL.
 type WebhookPayload struct {
 	RequestID        string          `json:"request_id"`
 	GatewayRequestID string          `json:"gateway_request_id"`
@@ -33,7 +33,7 @@ type WebhookOptions struct {
 	Now       time.Time     // for tests; defaults to time.Now()
 }
 
-// VerifyWebhook checks a TokPort webhook and returns its payload. The signature is HMAC-SHA256
+// VerifyWebhook checks a Framemere webhook and returns its payload. The signature is HMAC-SHA256
 // over "<timestamp>.<raw body>" with the API key's signing secret
 // (https://tokport.io/dashboard/keys). Pass the body exactly as received.
 func VerifyWebhook(rawBody []byte, header http.Header, secret string, opts *WebhookOptions) (*WebhookPayload, error) {

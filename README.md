@@ -1,9 +1,11 @@
-# TokPort Go SDK
+# Framemere Go SDK
+
+Use the module path declared in `go.mod`, `github.com/TokPort/tokport-go`, even though the repository is now under Framemere.
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/TokPort/tokport-go.svg)](https://pkg.go.dev/github.com/TokPort/tokport-go)
-[![CI](https://github.com/TokPort/tokport-go/actions/workflows/ci.yml/badge.svg)](https://github.com/TokPort/tokport-go/actions/workflows/ci.yml)
+[![CI](https://github.com/Framemere/tokport-go/actions/workflows/ci.yml/badge.svg)](https://github.com/Framemere/tokport-go/actions/workflows/ci.yml)
 
-The official Go client for **[TokPort](https://tokport.io/?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**, the pay-as-you-go API for image and video generation. One API key gives you GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image, Wan and [30+ more models](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+The official Go client for **[Framemere](https://tokport.io/?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**, the pay-as-you-go API for image and video generation. Check `GET /v1/models` for the exact IDs available to your key before submitting a generation.
 
 - Sync calls: images come back inline. For videos the client submits the task, polls it and downloads the clip
 - A queue with live status (server-sent events, with polling as a fallback), webhooks and cancellation
@@ -13,7 +15,7 @@ The official Go client for **[TokPort](https://tokport.io/?utm_source=pkg.go.dev
 go get github.com/TokPort/tokport-go
 ```
 
-Get an API key at **[tokport.io/dashboard/keys](https://tokport.io/dashboard/keys?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**. New accounts can [sign up here](https://tokport.io/register?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+Get an API key at **[API keys](https://tokport.io/dashboard/keys?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**. New accounts can [sign up here](https://tokport.io/register?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
 
 ## Quickstart
 
@@ -30,7 +32,7 @@ import (
 )
 
 func main() {
-	client, err := tokport.NewClient(os.Getenv("TOKPORT_API_KEY"))
+	client, err := tokport.NewClient(os.Getenv("FRAMEMERE_API_KEY"))
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -88,7 +90,7 @@ edited, err := client.Run(ctx, tokport.ModelSeedream5Pro, tokport.Input{
 ```go
 func hook(w http.ResponseWriter, r *http.Request) {
 	body, _ := io.ReadAll(r.Body)
-	payload, err := tokport.VerifyWebhook(body, r.Header, os.Getenv("TOKPORT_WEBHOOK_SECRET"), nil)
+	payload, err := tokport.VerifyWebhook(body, r.Header, os.Getenv("FRAMEMERE_WEBHOOK_SECRET"), nil)
 	if err != nil {
 		http.Error(w, "bad signature", http.StatusBadRequest)
 		return
@@ -113,7 +115,7 @@ models, _ := client.Models.List(ctx, &tokport.ModelFilter{Modality: "video"})
 | [Qwen Image 3.0](https://tokport.io/models/qwen-image-v3?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Wan 3.0 Video](https://tokport.io/models/wan3-video?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
 | [Grok Image 2.0](https://tokport.io/models/grok-image-2-0?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [HappyHorse 1.1](https://tokport.io/models/happyhorse-1-1?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
 
-Live per-model rates: [tokport.io/pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+Live per-model rates: [Pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
 
 ## Errors
 
@@ -128,10 +130,10 @@ if errors.As(err, &apiErr) && apiErr.Status == 402 {
 
 ## Links
 
-- Docs: [tokport.io/docs](https://tokport.io/docs?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
-- Models: [tokport.io/models](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
-- Pricing: [tokport.io/pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
-- Other SDKs: [TypeScript](https://github.com/TokPort/tokport-js) · [Python](https://github.com/TokPort/tokport-python)
+- [Documentation](https://tokport.io/docs?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- [Model catalog](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- [Pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- Other SDKs: [TypeScript](https://github.com/Framemere/tokport-js) · [Python](https://github.com/Framemere/tokport-python)
 
 ## License
 
