@@ -3,7 +3,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/TokPort/tokport-go.svg)](https://pkg.go.dev/github.com/TokPort/tokport-go)
 [![CI](https://github.com/TokPort/tokport-go/actions/workflows/ci.yml/badge.svg)](https://github.com/TokPort/tokport-go/actions/workflows/ci.yml)
 
-The official Go client for **[TokPort](https://tokport.io/?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**, the pay-as-you-go API for image and video generation. One API key gives you GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image, Wan and [30+ more models](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+The official Go client for **[TokPort](https://framemere.com/?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**, the pay-as-you-go API for image and video generation. One API key gives you GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image, Wan and [30+ more models](https://framemere.com/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
 
 - Sync calls: images come back inline. For videos the client submits the task, polls it and downloads the clip
 - A queue with live status (server-sent events, with polling as a fallback), webhooks and cancellation
@@ -13,7 +13,7 @@ The official Go client for **[TokPort](https://tokport.io/?utm_source=pkg.go.dev
 go get github.com/TokPort/tokport-go
 ```
 
-Get an API key at **[tokport.io/dashboard/keys](https://tokport.io/dashboard/keys?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**. New accounts can [sign up here](https://tokport.io/register?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+Get an API key at **[framemere.com/dashboard/keys](https://framemere.com/dashboard/keys?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)**. New accounts can [sign up here](https://framemere.com/register?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
 
 ## Quickstart
 
@@ -99,7 +99,7 @@ func hook(w http.ResponseWriter, r *http.Request) {
 
 ## Models
 
-Model ids that were live when this release was built are constants (`tokport.ModelGptImage2`, `tokport.ModelKling30`, …). Any newer id from the [model catalog](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) works as a plain string. You can also query the catalog at runtime:
+Model ids that were live when this release was built are constants (`tokport.ModelGptImage2`, `tokport.ModelKling30`, …). Any newer id from the [model catalog](https://framemere.com/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) works as a plain string. You can also query the catalog at runtime:
 
 ```go
 models, _ := client.Models.List(ctx, &tokport.ModelFilter{Modality: "video"})
@@ -107,13 +107,13 @@ models, _ := client.Models.List(ctx, &tokport.ModelFilter{Modality: "video"})
 
 | Image | Video |
 | --- | --- |
-| [GPT Image 2](https://tokport.io/models/gpt-image-2?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Seedance 2.5](https://tokport.io/models/seedance-2-5?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
-| [Nano Banana 3 Pro](https://tokport.io/models/nano-banana-3-pro?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Seedance 2.0 Fast](https://tokport.io/models/seedance-2-0-fast?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
-| [Seedream 5 Pro](https://tokport.io/models/seedream-5-pro?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Kling 3.0](https://tokport.io/models/kling-3-0?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
-| [Qwen Image 3.0](https://tokport.io/models/qwen-image-v3?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Wan 3.0 Video](https://tokport.io/models/wan3-video?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
-| [Grok Image 2.0](https://tokport.io/models/grok-image-2-0?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [HappyHorse 1.1](https://tokport.io/models/happyhorse-1-1?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
+| [GPT Image 2](https://framemere.com/models/gpt-image-2?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Seedance 2.5](https://framemere.com/models/seedance-2-5?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
+| [Nano Banana 3 Pro](https://framemere.com/models/nano-banana-3-pro?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Seedance 2.0 Fast](https://framemere.com/models/seedance-2-0-fast?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
+| [Seedream 5 Pro](https://framemere.com/models/seedream-5-pro?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Kling 3.0](https://framemere.com/models/kling-3-0?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
+| [Qwen Image 3.0](https://framemere.com/models/qwen-image-v3?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [Wan 3.0 Video](https://framemere.com/models/wan3-video?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
+| [Grok Image 2.0](https://framemere.com/models/grok-image-2-0?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) | [HappyHorse 1.1](https://framemere.com/models/happyhorse-1-1?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go) |
 
-Live per-model rates: [tokport.io/pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
+Live per-model rates: [framemere.com/pricing](https://framemere.com/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go).
 
 ## Errors
 
@@ -122,15 +122,15 @@ API errors are `*tokport.Error`, with `Status`, `Code`, `Message` and `RequestID
 ```go
 var apiErr *tokport.Error
 if errors.As(err, &apiErr) && apiErr.Status == 402 {
-	// top up at https://tokport.io/dashboard
+	// top up at https://framemere.com/dashboard
 }
 ```
 
 ## Links
 
-- Docs: [tokport.io/docs](https://tokport.io/docs?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
-- Models: [tokport.io/models](https://tokport.io/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
-- Pricing: [tokport.io/pricing](https://tokport.io/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- Docs: [framemere.com/docs](https://framemere.com/docs?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- Models: [framemere.com/models](https://framemere.com/models?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
+- Pricing: [framemere.com/pricing](https://framemere.com/pricing?utm_source=pkg.go.dev&utm_medium=readme&utm_campaign=tokport-go)
 - Other SDKs: [TypeScript](https://github.com/TokPort/tokport-js) · [Python](https://github.com/TokPort/tokport-python)
 
 ## License
