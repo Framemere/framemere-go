@@ -35,7 +35,7 @@ type WebhookOptions struct {
 
 // VerifyWebhook checks a Framemere webhook and returns its payload. The signature is HMAC-SHA256
 // over "<timestamp>.<raw body>" with the API key's signing secret
-// (https://tokport.io/dashboard/keys). Pass the body exactly as received.
+// (https://framemere.com/dashboard/keys). Pass the body exactly as received.
 func VerifyWebhook(rawBody []byte, header http.Header, secret string, opts *WebhookOptions) (*WebhookPayload, error) {
 	if opts == nil {
 		opts = &WebhookOptions{}

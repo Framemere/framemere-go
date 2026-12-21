@@ -1,12 +1,12 @@
 // Package tokport is the Go client for the Framemere image & video generation API
-// (https://tokport.io): GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image and more
+// (https://framemere.com): GPT Image, Nano Banana, Seedream, Seedance, Kling, Qwen Image and more
 // behind one OpenAI-compatible API key.
 //
 //	client, err := tokport.NewClient(os.Getenv("TOKPORT_API_KEY"))
 //	out, err := client.Run(ctx, tokport.ModelGptImage2, tokport.Input{"prompt": "a neon koi"}, nil)
 //	fmt.Println(out.Image.Data[0].URL)
 //
-// Docs: https://tokport.io/docs/clients · Models and prices: https://tokport.io/models
+// Docs: https://framemere.com/docs/clients · Models and prices: https://framemere.com/models
 package tokport
 
 import (
@@ -28,8 +28,8 @@ import (
 const Version = "0.1.0"
 
 const (
-	DefaultBaseURL = "https://api.tokport.io"
-	DefaultSiteURL = "https://tokport.io"
+	DefaultBaseURL = "https://api.framemere.com"
+	DefaultSiteURL = "https://framemere.com"
 	defaultTimeout = 10 * time.Minute
 )
 
@@ -50,23 +50,23 @@ type Client struct {
 // Option configures a Client.
 type Option func(*Client)
 
-// WithBaseURL overrides the API base URL (default https://api.tokport.io).
+// WithBaseURL overrides the API base URL (default https://api.framemere.com).
 func WithBaseURL(u string) Option { return func(c *Client) { c.baseURL = strings.TrimRight(u, "/") } }
 
 // WithQueueURL overrides the queue API base URL (defaults to the base URL).
 func WithQueueURL(u string) Option { return func(c *Client) { c.queueURL = strings.TrimRight(u, "/") } }
 
-// WithSiteURL overrides the storefront URL used for the model catalog (default https://tokport.io).
+// WithSiteURL overrides the storefront URL used for the model catalog (default https://framemere.com).
 func WithSiteURL(u string) Option { return func(c *Client) { c.siteURL = strings.TrimRight(u, "/") } }
 
 // WithHTTPClient sets the HTTP client (default: http.Client with a 2 minute timeout per request;
 // streams are not subject to it).
 func WithHTTPClient(h *http.Client) Option { return func(c *Client) { c.http = h } }
 
-// NewClient returns a client for the given API key (https://tokport.io/dashboard/keys).
+// NewClient returns a client for the given API key (https://framemere.com/dashboard/keys).
 func NewClient(apiKey string, opts ...Option) (*Client, error) {
 	if apiKey == "" {
-		return nil, &Error{Code: "config", Message: "provide an API key (get one at https://tokport.io/dashboard/keys)"}
+		return nil, &Error{Code: "config", Message: "provide an API key (get one at https://framemere.com/dashboard/keys)"}
 	}
 	c := &Client{apiKey: apiKey, baseURL: DefaultBaseURL, siteURL: DefaultSiteURL, http: &http.Client{Timeout: 2 * time.Minute}}
 	for _, o := range opts {

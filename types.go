@@ -30,7 +30,7 @@ const (
 func (s QueueState) Terminal() bool { return s == Completed || s == Failed || s == Cancelled }
 
 // Input is the request body for a model: prompt, size, seconds, image, … See each model's page
-// on https://tokport.io/models for its parameters.
+// on https://framemere.com/models for its parameters.
 type Input map[string]any
 
 // ErrorInfo is the error object inside API responses.
@@ -154,7 +154,7 @@ type Pricing struct {
 	Currency string  `json:"currency"`
 }
 
-// ModelInfo is a catalog entry from https://tokport.io/models.
+// ModelInfo is a catalog entry from https://framemere.com/models.
 type ModelInfo struct {
 	ID          string     `json:"id"`
 	DisplayName string     `json:"display_name"`

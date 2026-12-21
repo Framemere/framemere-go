@@ -1,4 +1,4 @@
-// Command quickstart generates one image: TOKPORT_API_KEY=sk-... go run ./examples/quickstart
+// Command quickstart generates one image: FRAMEMERE_API_KEY=sk-... go run ./examples/quickstart
 package main
 
 import (
@@ -11,7 +11,11 @@ import (
 )
 
 func main() {
-	client, err := tokport.NewClient(os.Getenv("TOKPORT_API_KEY"))
+	key := os.Getenv("FRAMEMERE_API_KEY")
+	if key == "" {
+		key = os.Getenv("TOKPORT_API_KEY")
+	}
+	client, err := tokport.NewClient(key)
 	if err != nil {
 		log.Fatal(err)
 	}
